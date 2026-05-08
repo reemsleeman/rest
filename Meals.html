@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title> الوجبات - Meal</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<script src="jquery-4.0.0.js"></script>
+</head>
+<body>
+
+    <div class="top">
+        <a href="home.html">الرئيسية</a>
+        <a href="AboutUs.html">من نحن</a>
+        <a href="Meals.html">الوجبات</a>
+    </div>
+    <div class="header">
+        <h1>مرحباً بكم في مطعمنا</h1>
+    </div>
+    <h2>قائمة الوجبات اللذيذة</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>الرمز</th>
+                <th>اسم الوجبة</th>
+                <th>السعر</th>
+                <th>التفاصيل</th>
+                <th>اختيار</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SF-000</td>
+                <td>برغر كلاسيكي</td>
+                <td>45,000</td>
+                <td>
+                    <button onclick="toggleDetails('d0')">إظهار/إخفاء</button>
+                    <div id="d0" class="details">قطعة من لحم البقري الطازج مشوي على الفحم ، 
+                        مع خس مقرمش وطماطم طازجة ، مخلل ،
+                        وبصل ، مغطى بصوص خاص غني داخل خبز برغر طري محمص...
+                        البساطة بطعمها الأصلية
+                        <div class="details-images">
+                            <img class="meal-image" src="burger0.jpg">
+                    </div>
+                </td>
+                <td><input type="checkbox" class="mealCheck" value="برغر كلاسيكي"></td>
+            </tr>
+            <tr>
+                <td>SF-001</td>
+                <td>برغر كرانشي</td>
+                <td>50,000</td>
+                <td>
+                    <button onclick="toggleDetails('d1')">إظهار/إخفاء</button>
+                    <div id="d1" class="details">قطعة دجاج ذهبية مقرمشة من الخارج وطرية من الداخل ،
+                        مع خس طازج ، جبنة ذائبة وصوص رانش ... البرغر الذي يرضي المزاج 
+                        <div class="details-images">
+                            <img class="meal-image" src="burger1.jpg">
+                    </div>
+                </td>
+                <td><input type="checkbox" class="mealCheck" value="برغر كرانشي"></td>
+            </tr>
+            <tr>
+                <td>SF-002</td>
+                <td>برغر مونستر</td>
+                <td>90,000</td>
+                <td>
+                    <button onclick="toggleDetails('d2')">إظهار/إخفاء</button>
+                    <div id="d2" class="details">قطعتين لحم بقري سميك مع طبقات الجبنة مزدوجة 
+                        وبصل مكرمل ، وصوص باربكيو غني ...برغر ضخم بطعم لايقاوم 
+                        <div class="details-images">
+                            <img class="meal-image" src="burger2.jpg">
+                    </div>
+                </td>
+                <td><input type="checkbox" class="mealCheck" value="برغر مونستر"></td>
+            </tr>
+            <tr>
+                <td>SF-003</td>
+                <td>برغر جيزي</td>
+                <td>55,000</td>
+                <td>
+                    <button onclick="toggleDetails('d3')">إظهار/إخفاء</button>
+                    <div id="d3" class="details">لحم بقري مشوي مغطى بطبقات سخية من الجبنة الذائبة ،
+                         مع صوص جبني كريمي ومخلل خفيف داخل الخبز 
+                        <div class="details-images">
+                            <img class="meal-image" src="burger3.jpg">
+                    </div>
+                </td>
+                <td><input type="checkbox" class="mealCheck" value="برغر جيزي"></td>
+            </tr>
+            <tr>
+                <td>SF-004</td>
+                <td>وجبة برغر كلاسيك</td>
+                <td>75,000</td>
+                <td>
+                    <button onclick="toggleDetails('d4')">إظهار/إخفاء</button>
+                    <div id="d4" class="details">لحم مشوي ، جبنة شيدر ، خس ، طماطم ،ومخلل مع صوص البرغر الخاص 
+                        ...
+                        توازن مثالي بين الطعم الأصيل والنكهة الغنية 
+                        <div class="details-images">
+                            <img class="meal-image" src="burger 4.jpg">
+                    </div>
+                </td>
+                <td><input type="checkbox" class="mealCheck" value="وجبة برغر كلاسيك"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div>
+        <button onclick="showSelectedMeals()"class="btn"style="background-color: #ff5722;">متابعة الطلب</button>
+    </div>
+     
+    <div id="formContainer" class="hidden">
+        <div class="section-title">
+            <h2>المعلومات والتفاصيل</h2>
+        </div>
+        <form id="orderForm">
+            <div class="btn">
+                <label for="fullName">الاسم باللغة الإنكليزية:</label>
+                <input type="text" id="fullName" name="fullName" placeholder="ادخل اسمك الكريم" required>
+            </div>
+            <div class="btn">
+                <label for="orderDate">تاريخ الطلب:</label>
+                <input type="date" id="orderDate" name="orderDate" placeholder="zzz/xxx/yyy" required>
+            </div>
+            <div class="btn">
+                <label for="mobile">رقم التواصل (سوريا):</label>
+                <input type="tel" id="mobile" name="mobile" pattern="09\{8}" placeholder="09--------" required>
+            </div>
+            <div class="btn">
+                <label for="bankAccount">رقم الحساب البنكي(من 6 أرقام):</label>
+                <input type="text" id="bankAccount" name="bankAccount" required pattern="\d{6}">
+            </div>
+            <div class="btn">
+                <button type="submit" class="btn">تأكيد الطلب</button>
+            </div>
+        </form>
+    </div>
+</main>
+</div>
+
+    <script src="myFunctions.js"></script>
+</body>
+</html>
